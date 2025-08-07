@@ -1,0 +1,190 @@
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #b7bbbd, #636a71); /* Gradient background */
+  font-family: Arial, sans-serif; /* Default font */
+}
+
+header {
+  width: 100%;
+  background: rgba(176, 8, 8, 0.9); /* Darkened red background */
+  color: #fff;
+  padding: 20px 0; /* Increased padding for better spacing */
+  text-align: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 40px; /* Slightly reduced font size */
+}
+
+.wrapper {
+  position: fixed;
+  max-width: 430px;
+  width: 90%;
+  background: #fff;
+  padding: 10px; /* Reduced padding */
+  border-radius: 8px; /* Increased border radius for smoother corners */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); /* Increased box shadow for depth */
+  margin-top: 70px; /* Adjusted margin */
+}
+
+.wrapper h2 {
+  position: relative;
+  font-size: 23px; /* Increased font size */
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20px; /* Increased margin for better separation */
+}
+
+.wrapper h2::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -5px; /* Slightly lowered underline */
+  height: 3px;
+  width: 40px;
+  border-radius: 12px;
+  background: #0e5173; /* Darker blue color */
+}
+
+.wrapper form {
+  margin-top: 30px;
+}
+
+.wrapper form .input-box {
+  height: 52px;
+  margin: 18px 0;
+}
+
+form .input-box input {
+  height: 100%;
+  width: 90%; /* Adjusted width for better fitting */
+  outline: none;
+  padding: 0 15px;
+  font-size: 16px; /* Slightly reduced font size */
+  font-weight: 400;
+  color: #333;
+  border: 1.5px solid #ccc; /* Lighter border */
+  border-bottom-width: 2px; /* Slightly reduced bottom border width */
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.input-box input:focus,
+.input-box input:valid {
+  border-color: #0e5173; /* Darker blue border on focus/valid */
+}
+
+.input-box input:hover {
+  border-color: #4a90e2; /* Darker blue border on hover */
+}
+
+.input-box.button input {
+  color: #fff;
+  letter-spacing: 1px;
+  border: none;
+  background: linear-gradient(135deg, #4a90e2, #388bff); /* Gradient background */
+  cursor: pointer;
+  padding: 14px 30px; /* Adjusted padding */
+  border-radius: 6px; /* Rounded corners */
+  font-size: 16px; /* Font size */
+  transition: background 0.3s ease; /* Transition effect */
+}
+
+.input-box.button input:hover {
+  background: linear-gradient(135deg, #388bff, #4a90e2); /* Gradient background on hover */
+}
+
+form .text h3 {
+  color: #333;
+  text-align: center;
+  margin-top: 10px; /* Reduced margin */
+  font-size: 14px; /* Reduced font size */
+}
+
+form .text h3 a {
+  color: #4070f4;
+  text-decoration: none;
+}
+
+form .text h3 a:hover {
+  text-decoration: underline;
+}
+
+
+.policy {
+  display: flex;
+  align-items: center;
+  margin-top: 10px; /* Adjusted margin */
+}
+
+.policy input[type="checkbox"] {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #333; /* Checkbox border */
+  border-radius: 4px; /* Rounded corners */
+  outline: none;
+  cursor: pointer;
+  margin-right: 10px; /* Added margin between checkbox and text */
+}
+
+.policy input[type="checkbox"]:checked {
+  background-color: #0e0e0f; /* Checked background color */
+}
+
+.policy h3 {
+  color: #080606;
+  font-size: 14px; /* Reduced font size */
+}
+
+
+.strength-meter {
+      margin-top: 10px;
+    }
+
+    .strength-meter span {
+      display: inline-block;
+      width: 20px;
+      height: 5px;
+      margin-right: 2px;
+    }
+
+    .weak {
+      background-color: red;
+    }
+
+    .medium {
+      background-color: yellow;
+    }
+
+    .strong {
+      background-color: green;
+    }
+
+
+    .toggle-password {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+    }
+
+    .toggle-password.left {
+      right: 20px; /* Change to right */
+    }
+
+    .toggle-password.right {
+      right: 20px; /* Change to left */
+    }
+
+    .input-box {
+      position: relative;
+    }

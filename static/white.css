@@ -1,0 +1,195 @@
+#body {
+  background: #f2f2f2;
+  background-size: contain;
+  box-shadow: #191d23;
+  margin-top: -20px;
+  margin-bottom: -20px;
+}
+#main-div {
+  padding: 19px;
+  /* margin: 40px; */
+  margin-top: 30px;
+  margin-right: 40px;
+  border-radius: 10px;
+  margin-left: 40px;
+  box-shadow: 0px 4px 4px 1px rgb(109 109 109 / 25%);
+  /* background: linear-gradient(to left, #e2e2e2, #c5d3ff); */
+}
+
+.div1 {
+  width: -webkit-fill-available;
+  display: flex;
+  padding: 10px;
+  background: #191d23;
+  border-radius: 20px;
+  margin-right: 20px;
+  flex-direction: row;
+}
+.graph1 {
+  color: black;
+  width: -webkit-fill-available;
+  /* margin: 20px; */
+  height: -webkit-fill-available;
+}
+.graph2 {
+  color: black;
+  width: -webkit-fill-available;
+  /* margin: 20px; */
+  height: -webkit-fill-available;
+}
+
+.divis {
+  display: flex;
+  height: 321px;
+  /* width: 376px; */
+
+  margin: 40px;
+  margin-bottom: 20px;
+  align-content: center;
+  justify-content: center;
+}
+.divis2 {
+  display: flex;
+  height: 321px;
+  /* width: 376px; */
+  margin: 40px;
+  padding-left: 22px;
+  padding-right: 8px;
+  /* margin-left: 61px; */
+  /* margin-right: 69px; */
+  margin-bottom: 20px;
+}
+
+.divi2 {
+  display: flex;
+  height: 321px;
+  /* width: 376px; */
+  margin: 40px;
+  margin-bottom: 20px;
+}
+.div2 {
+  color: black;
+  width: -webkit-fill-available;
+  display: flex;
+  padding: 10px;
+  background: #ffffff00;
+  border-radius: 20px;
+  margin-top: 66px;
+  /* box-shadow: inset 0px 0px 20px 0px rgb(109 109 109 / 91%); */
+  margin-left: 20px;
+  margin-right: 20px;
+  flex-direction: column;
+  box-shadow: 0cqh;
+}
+
+.div3 {
+  width: -webkit-fill-available;
+  display: flex;
+  padding: 10px;
+  background: #191d23;
+  border-radius: 20px;
+  box-shadow: 0px 4px 4px 1px rgb(109 109 109 / 25%);
+  background: #ffffff;
+  margin-top: 20px;
+  margin-left: 20px;
+  margin-right: 20px;
+  flex-direction: row;
+  box-shadow: 0cqh;
+}
+.maindiv {
+  width: -webkit-fill-available;
+  display: flex;
+  padding: 10px;
+  background: #191d23;
+  border-radius: 20px;
+  margin-top: 40px;
+  box-shadow: 0px 4px 4px 1px rgb(109 109 109 / 25%);
+  background: #ffffff;
+  margin-left: 20px;
+  margin-right: 20px;
+  flex-direction: column;
+}
+.innersmall {
+  /* max-width: -webkit-fill-available; */
+  /* max-width: -webkit-fill-available; */
+  color: black;
+  /* min-height: 300px; */
+  /* min-width: 400px; */
+  width: -webkit-fill-available;
+  /* height: auto; */
+  /* max-width: -webkit-fill-available; */
+  display: flex;
+  box-shadow: 0px 4px 4px 1px rgb(109 109 109 / 25%);
+  background: #ffffff;
+  border-radius: 20px;
+  margin-right: 25px;
+  margin-left: 25px;
+  /* border: 1px solid black; */
+  flex-direction: row;
+}
+#innersmall1 {
+  height: inherit;
+  width: -webkit-fill-available;
+  display: flex;
+  box-shadow: inset 0px 0px 20px 0px rgb(109 109 109 / 91%);
+  background: #191d23;
+
+  border-radius: 20px;
+  margin-right: 20px;
+  flex-direction: row;
+}
+#innersmall2 {
+  height: inherit;
+  width: -webkit-fill-available;
+  display: flex;
+  box-shadow: inset 0px 0px 20px 0px rgb(109 109 109 / 91%);
+  background: #191d23;
+
+  border-radius: 20px;
+  margin-right: 20px;
+  flex-direction: row;
+}
+.innersmall3 {
+  height: inherit;
+  width: -webkit-fill-available;
+  display: flex;
+  box-shadow: 0px 4px 4px 1px rgb(109 109 109 / 25%);
+  background: #ffffff;
+
+  border-radius: 20px;
+  margin-right: 20px;
+  flex-direction: row;
+}
+#innersmall4 {
+  height: inherit;
+  width: -webkit-fill-available;
+  display: flex;
+  box-shadow: 0px 4px 4px 1px rgb(109 109 109 / 25%);
+  background: #ffffff;
+
+  border-radius: 20px;
+  margin-right: 20px;
+  flex-direction: row;
+}
+
+.div2inner {
+  height: inherit;
+  width: -webkit-fill-available;
+  display: flex;
+  background: transparent;
+  /* border-radius: 20px; */
+  /* margin-right: 20px; */
+  flex-direction: row;
+}
+#h1 {
+  text-align: center;
+  margin-top: 20px;
+  color: white;
+  /* Corrected property for background color */
+  padding: 10px; /* Optional: Add padding for better visual appearance */
+}
+/* background-color: rgb(
+    51,
+    56,
+    120
+  ); */

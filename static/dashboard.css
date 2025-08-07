@@ -1,0 +1,19 @@
+body {
+  background-color: #36454f;
+  color: #d3d3d3;
+}
+
+.pad {
+  padding: 20px;
+}
+
+#main-div {
+  background-image: url("/static/dark.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.light-theme {
+  background-image: url("/static/light.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+}
