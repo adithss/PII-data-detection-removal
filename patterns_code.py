@@ -1,0 +1,1 @@
+patterns_to_check = ['\\bdef\\b', '\\bclass\\b', '\\bimport\\b', '\\bfrom\\b', '\\bself\\b', '\\bTrue\\b', '\\bFalse\\b', '\\bNone\\b', '\\band\\b', '\\bor\\b', '\\bif\\b', '\\belif\\b', '\\belse\\b', '\\bfor\\b', '\\bin\\b', '\\bwhile\\b', '\\btry\\b', '\\bexcept\\b', '\\bprint\\b', '\\breturn\\b']
