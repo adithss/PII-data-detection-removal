@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message Logs</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/css/dashboardstyles.css">
+    <link rel="stylesheet" href="/css/tables.css">
+    <link rel="icon" type="image/x-icon" href="images/favicon.png">
+</head>
+<body>
+
+  <h1>Message Logs</h1>
+
+    <div class='main'>
+        <div class="sidenav">
+          <a href="/home">HOME</a>
+          <button class="dropdown-btn">CONTROL
+            <i class="fa fa-caret-down"></i>
+          </button>
+          <div class="dropdown-container">
+            <a href="/slack_control">SLACK</a>
+          </div>
+          <button class="dropdown-btn">ANALYTICS
+            <i class="fa fa-caret-down"></i>
+          </button>
+          <div class="dropdown-container">
+            <a href="/message_logs">SLACK</a>
+          </div>
+          <a href="/help">HELP</a>
+          <a href="/feedback">FEEDBACK</a>
+          <button class="dropdown-btn">SETTINGS
+            <i class="fa fa-caret-down"></i>
+          </button>
+          <div class="dropdown-container">
+            <a href="/users/logout">logout</a>
+        </div>
+
+        <table border="1">
+            <thead>
+                <tr>
+                    <!-- Replace with your actual column names -->
+                    <th>Timestamp</th>
+                    <th>User_ID</th>
+                    <th>Channel</th>
+                    <th>Message_Text</th>
+                    <th>Files</th>
+                    <th>File Type</th>
+                    <th>is_sensitive</th>
+                    <th>is_deleted</th>
+                    <!-- Add more column headers as needed -->
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in logs %}
+                <tr>
+                    {% for item in log %}
+                    <td>{{ item }}</td>
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+      /* Loop through all dropdown buttons to toggle between hiding and showing its dropdown content - This allows the user to have multiple dropdowns without any conflict */
+      var dropdown = document.getElementsByClassName("dropdown-btn");
+      var i;
+      
+      for (i = 0; i < dropdown.length; i++) {
+        dropdown[i].addEventListener("click", function() {
+          this.classList.toggle("active");
+          var dropdownContent = this.nextElementSibling;
+          if (dropdownContent.style.display === "block") {
+            dropdownContent.style.display = "none";
+          } else {
+            dropdownContent.style.display = "block";
+          }
+        });
+      }
+      </script>
+
+</body>
+</html>
