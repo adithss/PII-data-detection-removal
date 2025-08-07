@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ADMIN PORTAL</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="..\static\styles.css">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='Favicon.png') }}">
+</head>
+<body>
+
+<h1 class="header">ADMIN PORTAL</h1>
+
+<div class="sidenav">
+  <a href="/home">HOME</a>
+  <button class="dropdown-btn">CONTROL
+    <i class="fa fa-caret-down"></i>
+  </button>
+  <div class="dropdown-container">
+    <a href="/slack_control">SLACK</a>
+  </div>
+  <button class="dropdown-btn">ANALYTICS
+    <i class="fa fa-caret-down"></i>
+  </button>
+  <div class="dropdown-container">
+    <a href="/slack_analytics">SLACK</a>
+  </div>
+  <a href="/help">HELP</a>
+  <a href="/feedback">FEEDBACK</a>
+</div>
+
+<div class="main">
+  <p>This is the home page</p>
+</div>
+
+<script>
+/* Loop through all dropdown buttons to toggle between hiding and showing its dropdown content - This allows the user to have multiple dropdowns without any conflict */
+var dropdown = document.getElementsByClassName("dropdown-btn");
+var i;
+
+for (i = 0; i < dropdown.length; i++) {
+  dropdown[i].addEventListener("click", function() {
+    this.classList.toggle("active");
+    var dropdownContent = this.nextElementSibling;
+    if (dropdownContent.style.display === "block") {
+      dropdownContent.style.display = "none";
+    } else {
+      dropdownContent.style.display = "block";
+    }
+  });
+}
+</script>
+
+</body>
+</html>
