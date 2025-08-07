@@ -1,0 +1,33 @@
+.button_link {
+  color: white;
+  background-color: #161c4c;
+  padding: 10px;
+  text-align: center;
+  text-decoration: none;
+  margin-left: 84px;
+  width: 83px;
+  margin-top: 20px;
+  display: inline-block;
+  border-radius: 5%;
+  font-size: 16px;
+  border: none;
+}
+
+.head1 {
+  margin-bottom: 20px;
+}
+
+.button_link:hover {
+  color: white;
+  background-color: #263184;
+  padding: 10px;
+  text-align: center;
+  text-decoration: none;
+  margin-left: 84px;
+  width: 83px;
+  margin-top: 20px;
+  display: inline-block;
+  border-radius: 5%;
+  font-size: 16px;
+  border: none;
+}

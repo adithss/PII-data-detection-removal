@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up form</title>
+  <link rel="stylesheet" href="/css/signupstyle.css">
+  <link rel="icon" type="image/x-icon" href="/images/favicon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+  <header>
+    <h1>DigiForeStall</h1>
+  </header>
+  <div class="wrapper">
+    <h2>Registration</h2>
+    <% if(typeof errors != 'undefined') { %> 
+      <% errors.forEach(error=>{ %>
+      <li><%= error.message %></li>
+      <% }) %> <% } %>
+    <form action="/users/signup" method="POST" id="signupForm" onsubmit="return validateForm()">
+      <div class="input-box">
+        <input type="text" id="name" name="name" placeholder="Enter your name" required>
+      </div>
+      <div class="input-box">
+        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+      </div>
+      <div class="input-box">
+        <input type="password" id="password" name="password" placeholder="Create password" required oninput="checkPasswordStrength(); checkPasswordBreaches()">
+        <span class="toggle-password left" onclick="togglePasswordVisibility('password')">
+          <i class="fas fa-eye"></i>
+        </span>
+      </div>
+      <div class="input-box">
+        <input type="password" id="password2" name="password2" placeholder="Confirm password" required oninput="checkPasswordStrength(); checkPasswordBreaches()">
+        <span class="toggle-password right" onclick="togglePasswordVisibility('password2')">
+          <i class="fas fa-eye"></i>
+        </span>
+      </div>
+      <div class="policy">
+        <input type="checkbox" id="terms" name="terms" required>
+        <h3>I accept all terms & condition</h3>
+      </div>
+      <div class="input-box button">
+        <input type="submit" value="Register Now">
+      </div>
+      <div class="text">
+        <h3>Already have an account? <a href="/users/login">Login now</a></h3>
+      </div>
+      <div class="strength-meter" id="strengthMeter">
+        Strength: <span id="weak" class="weak"></span><span id="medium" class="medium"></span><span id="strong" class="strong"></span>
+      </div>
+      <div id="passwordBreaches"></div>
+    </form>
+  </div>
+
+  <script>
+    async function checkPasswordBreaches() {
+      const password = document.getElementById("password").value;
+
+      // Compute SHA-1 hash of the password
+      const hash = await sha1(password);
+      const prefix = hash.substring(0, 5);
+      const suffix = hash.substring(5);
+
+      // Make a request to Pwned Passwords API
+      try {
+        const response = await fetch(`https://api.pwnedpasswords.com/range/${prefix}`);
+        const data = await response.text();
+
+        // Check if the suffix of the hash is in the response
+        const hashes = data.split('\n');
+        const found = hashes.some(h => h.startsWith(suffix.toUpperCase()));
+
+        if (found) {
+          document.getElementById("passwordBreaches").innerText = "This password has been involved in a data breach.please change the password";
+        } else {
+          document.getElementById("passwordBreaches").innerText = "";
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        document.getElementById("passwordBreaches").innerText = "An error occurred while checking the password.";
+      }
+    }
+    
+    function validateForm() {
+      var password = document.getElementById("password").value;
+      var confirmPassword = document.getElementById("password2").value;
+
+      if (password !== confirmPassword) {
+        alert("Passwords do not match.");
+        return false;
+      }
+      
+      
+      }
+    
+
+    function checkPasswordStrength() {
+      var password = document.getElementById("password").value;
+
+      var strengthMeter = document.getElementById("strengthMeter");
+      var weak = document.getElementById("weak");
+      var medium = document.getElementById("medium");
+      var strong = document.getElementById("strong");
+
+      if (password.length >= 12) {
+        strong.style.backgroundColor = "green";
+        medium.style.backgroundColor = "green";
+        weak.style.backgroundColor = "green";
+      } else if (password.length >= 8) {
+        strong.style.backgroundColor = "transparent";
+        medium.style.backgroundColor = "yellow";
+        weak.style.backgroundColor = "yellow";
+      } else {
+        strong.style.backgroundColor = "transparent";
+        medium.style.backgroundColor = "transparent";
+        weak.style.backgroundColor = "red";
+      }
+    }
+
+    function togglePasswordVisibility(fieldId) {
+      var passwordInput = document.getElementById(fieldId);
+      var icon = document.querySelector("#" + fieldId + " + .toggle-password i");
+
+      if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        icon.classList.remove("fa-eye");
+        icon.classList.add("fa-eye-slash");
+      } else {
+        passwordInput.type = "password";
+        icon.classList.remove("fa-eye-slash");
+        icon.classList.add("fa-eye");
+      }
+    }
+    
+    async function sha1(input) {
+      const msgUint8 = new TextEncoder().encode(input);
+      const hashBuffer = await crypto.subtle.digest('SHA-1', msgUint8);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+      return hashHex.toUpperCase();
+    }
+  </script>
+</body>
+</html>

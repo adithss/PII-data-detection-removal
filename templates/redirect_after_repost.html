@@ -1,0 +1,19 @@
+ <!doctype html>
+        <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+            <title>File Upload</title>
+            <script type="text/javascript">
+              setTimeout(function() {
+                window.location.href = "{{ url_for('your_redirect_endpoint') }}";
+              }, 1000);  // Redirects after 1 second
+            </script>
+          </head>
+          <body>
+            <div class="container">
+              <h1>File uploaded successfully</h1>
+              <p>You will be redirected shortly...</p>
+            </div>
+          </body>
+        </html>
