@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="favicon.png">
+  <title>ADMIN PORTAL</title>
+  <style>
+    body, html {
+      height: 100%;
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #f0f0f0;
+    }
+
+    .main-heading {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      text-align: center;
+      font-size: 40px;
+      background-color: #333;
+      color: #fff;
+      padding: 20px 0; /* Increased padding to increase height */
+      z-index: 1000;
+      
+     
+    }
+
+  
+
+    .center-box {
+      background-color: #fff;
+      padding: 30px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      border-radius: 10px;
+      margin-top: 150px; /* Adjust to create space for the fixed heading */
+    }
+
+    .center-box h2 {
+      margin-bottom: 20px;
+      font-size: 24px;
+      color: #333;
+    }
+
+    .role-button {
+      width: 300px;
+      padding: 15px;
+      margin: 10px 0;
+      font-size: 18px;
+      color: #fff;
+      background-color: #4e5052;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      display: block;
+      height: 150px;
+    }
+
+    .role-button:hover {
+      background-color: #eb5d3e;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="main-heading">
+     DigiForeStall
+  </div>
+
+  <div class="center-box">
+    <h2>Choose Your Role</h2>
+    <button class="role-button" onclick="redirectToLogin('developer')">DEVELOPER</button>
+    <button class="role-button" onclick="redirectToLogin('user')">USER</button>
+  </div>
+
+  <script>
+    function redirectToLogin(role) {
+      window.location.href = 'loginpage.html';
+    }
+  </script>
+
+</body>
+</html>
