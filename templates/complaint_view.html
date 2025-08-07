@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='complaints.css') }}">
+    <title>Index Page</title>
+</head>
+<body>
+<div class="sidenav">
+    <a href="{{ url_for('complaint_view') }}" onclick="navigateToPage('main')">Main Page</a>
+    <a href="{{ url_for('complaints') }}" target="complaintsFrame" onclick="navigateToPage('complaints')">Complaints (<span id="complaintsCount">0</span>)</a>
+</div>
+<div class="main">
+    <h2>Welcome to the Complaint Management System</h2>
+    <p>This is the main dashboard. Use the side navigation to view complaints.</p>
+    <iframe id="complaintsFrame" name="complaintsFrame" style="width: 100%; height: 80vh;"></iframe>
+</div>
+<div class="popup" id="popup">
+    <h2>New Complaint Received!</h2>
+    <p>A new complaint has been added to the system.</p>
+    <button onclick="closePopup()">Close</button>
+</div>
+
+<script>
+    function updateComplaintsCount() {
+        fetch("{{ url_for('get_complaints') }}")
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('complaintsCount').innerText = data.length;
+            });
+    }
+
+    function showPopup() {
+        const popup = document.getElementById('popup');
+        popup.style.display = 'block';
+    }
+
+    function closePopup() {
+        const popup = document.getElementById('popup');
+        popup.style.display = 'none';
+    }
+
+    function checkNewComplaints() {
+        fetch("{{ url_for('get_complaints') }}")
+            .then(response => response.json())
+            .then(data => {
+                let lastComplaintsCount = localStorage.getItem('lastComplaintsCount') || 0;
+                if (data.length > lastComplaintsCount) {
+                    showPopup();
+                }
+                localStorage.setItem('lastComplaintsCount', data.length);
+                updateComplaintsCount();
+            });
+    }
+
+    function navigateToPage(page) {
+        const iframe = document.getElementById('complaintsFrame');
+        if (page === 'complaints') {
+            iframe.src = '{{ url_for('complaints') }}';
+        } else {
+            iframe.src = '{{ url_for('complaint_view') }}';
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        updateComplaintsCount();
+        checkNewComplaints();
+    });
+    setInterval(checkNewComplaints, 5000); // Check for new complaints every 5 seconds
+</script>
+</body>
+</html>
