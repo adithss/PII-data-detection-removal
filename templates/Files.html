@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel='stylesheet' href ='../static/tables.css'>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='tables.css') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='Favicon.png') }}">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <title>File Storage</title>
+    <!-- Include any necessary CSS -->
+</head>
+<body>
+
+    <h1>File Storage</h1>
+
+    <div class='main'>
+        <div class="sidenav">
+            <a href="/home">HOME</a>
+            <button class="dropdown-btn">CONTROL
+            <i class="fa fa-caret-down"></i>
+            </button>
+            <div class="dropdown-container">
+            <a href="/slack_control">SLACK</a>
+            </div>
+            <button class="dropdown-btn">ANALYTICS
+            <i class="fa fa-caret-down"></i>
+            </button>
+            <div class="dropdown-container">
+            <a href="/slack_analytics">SLACK</a>
+            </div>
+            <a href="/help">HELP</a>
+            <a href="/feedback">FEEDBACK</a>
+        </div>
+
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>File Name</th>
+                    <th>File Type</th>
+                    <th>PREVIEW</th>
+                    <th>DOWNLOAD</th>
+                    <th>REPOST/DELETE</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for file in files %}
+                <tr>
+                    <td>{{ file[0] }}</td>
+                    <td>{{ file[1] }}</td>
+                    <td>{{ file[2] }}</td>
+                    <td>
+                        <button class='button_Table' onclick="window.location.href='{{ url_for('preview_file', file_id=file[0]) }}'">PREVIEW</button>
+                    </td>
+
+                    <td>
+                        <button class='button_Table' onclick="window.location.href='{{ url_for('download_file', file_id=file[0]) }}'">DOWNLOAD</button>
+                    </td>
+                    <td>
+                        {% if file[3] %}
+                            <button class='button_Post' onclick="window.location.href='{{ url_for('repost', file_id=file[0]) }}'">REPOST</button>
+                        {% endif %}
+            
+                        {% if not file[3] %}
+                            <button class='button_Delete'>DELETE</button>
+                        {% endif %}
+                    </td>
+                    
+                    
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        /* Loop through all dropdown buttons to toggle between hiding and showing its dropdown content - This allows the user to have multiple dropdowns without any conflict */
+        var dropdown = document.getElementsByClassName("dropdown-btn");
+        var i;
+        
+        for (i = 0; i < dropdown.length; i++) {
+          dropdown[i].addEventListener("click", function() {
+            this.classList.toggle("active");
+            var dropdownContent = this.nextElementSibling;
+            if (dropdownContent.style.display === "block") {
+              dropdownContent.style.display = "none";
+            } else {
+              dropdownContent.style.display = "block";
+            }
+          });
+        }
+        </script>
+    
+</body>
+</html>

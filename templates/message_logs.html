@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message Logs</title>
+    <link rel="stylesheet" href="..\static\styles.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='tables.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='Favicon.png') }}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+</head>
+<body>
+
+  
+  <h1 class="header" ><button class="drop"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAAAXNSR0IArs4c6QAAAGRJREFUSEvtlsENACAIA2EzNzNu5mb64iPh11gT6wC9eFbRjbScxDWBr5mX6lDdwc7HmVepXmBw4jwHBm84x6nV4aSBXU+1uioXTTX4iHWdrPyB/PdW08aiWg03oLEIV1oF0lRvdq8KH2IyMOgAAAAASUVORK5CYII="/></button>Message Logs</h1>
+  <div class="sidenav" >
+    <a class="home" href="/home">HOME</a>
+    <button class="dropdown-btn" id="h1">MICRO SERVICES
+      <i class="fa fa-caret-down"></i>
+    </button>
+    <div class="dropdown-container">
+      <a href="/slack">SLACK</a>
+    </div>
+    
+    <a href="/help">HELP</a>
+    <a href="/feedback">FEEDBACK</a>
+  </div>
+  
+        <div class='mainS' style="margin-top: 84px;">
+        <table border="1">
+            <thead>
+                <tr>
+                    <!-- Replace with your actual column names -->
+                    <th>Timestamp</th>
+                    <th>User_ID</th>
+                    <th>Channel</th>
+                    <th>Message_Text</th>
+                    <th>Files</th>
+                    <th>File Type</th>
+                    <th>is_sensitive</th>
+                    <th>is_deleted</th>
+                    <!-- Add more column headers as needed -->
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in logs %}
+                <tr>
+                    {% for item in log %}
+                    <td>{{ item }}</td>
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <script src="../static/commonpg.js"></script>
+
+</body>
+</html>
