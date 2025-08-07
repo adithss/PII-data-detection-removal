@@ -1,0 +1,144 @@
+/* Reset default styles */
+body, html {
+    margin: 0;
+    padding: 0;
+    background-color: black; /* Black background for the entire page */
+    color: white; /*White text color*/
+}
+
+/* Styling for the table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 60px;
+}
+
+/* Header styles */
+th {
+    background-color: rgb(224, 0, 0); /* Red background color for headers */
+    color: white; /* White text color */
+    text-align: center;
+    padding: 10px;
+    font-size:x-large;
+    font-family: monospace;
+}
+
+/* Alternating row colors */
+tbody tr:nth-child(even) {
+    background-color: #333; /* Dark grey background for even rows */
+}
+
+tbody tr:nth-child(odd) {
+    background-color: #666; /* Grey background for odd rows */
+}
+
+/* Cell styles */
+td {
+    text-align: center;
+    padding: 10px;
+    font-size: small;
+}
+
+h1 {
+    color: rgb(224, 0, 0);
+    font-family:'Courier New', Courier, monospace;
+    background-color: rgb(91, 93, 98);
+    border-top: 2px solid #e2dddd;
+    padding-top: 10px; /* Adjust as needed */
+    text-align: center;
+    margin-top: 0; /* Remove default margin */
+    margin-bottom: 70px; /* Add some margin below the border */
+    padding-bottom: 31px;
+    border-bottom: 3px solid #e2dde2;
+}
+
+.button_Table {
+    background-color:rgb(200, 0, 0);
+    border: none;
+    color: white;
+    font-family: monospace;
+    padding: 10px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 5%;
+    font-size: 16px;
+    box-shadow: 0 2px #111;
+    transition: background-color 0.5s;
+}
+
+.button_Table:hover {
+    background-color: rgb(100, 0, 0);
+    color: white;
+    font-weight: bolder;
+    transform: translateY(4px);
+    transition: background-color 0.5s;
+}
+
+  .button_Table:active {
+    box-shadow: 0 1px #111;
+    font-weight: bolder;
+    background-color: rgb(255, 0, 0);
+    transform: translateY(4px);
+}
+
+.button_Post {
+    background-color:rgb(0, 224, 0);
+    border: none;
+    color: black;
+    font-family: monospace;
+    padding: 10px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 5%;
+    font-size: 16px;
+    box-shadow: 0 2px #111;
+    transition: background-color 0.5s;
+}
+
+.button_Delete {
+    background-color:rgb(255, 255, 0);
+    border: none;
+    color: black;
+    font-family: monospace;
+    padding: 10px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 5%;
+    font-size: 16px;
+    box-shadow: 0 2px #111;
+    transition: background-color 0.5s;
+}
+
+.button_Post:hover {
+    background-color: rgb(0, 100, 0);
+    color: white;
+    font-weight: bolder;
+    transform: translateY(4px);
+    transition: background-color 0.5s;
+}
+
+.button_Post:active {
+    box-shadow: 0 1px #111;
+    font-weight: bolder;
+    background-color:rgb(0,255,0);
+    transform: translateY(4px);
+}
+
+.button_Delete:hover {
+    background-color: red;
+    color: white;
+    font-weight: bolder;
+    transform: translateY(4px);
+    transition: background-color 0.5s;
+}
+
+.button_Delete:active {
+    box-shadow: 0 1px #111;
+    color:black;
+    font-weight: bolder;
+    background-color:yellow;
+}
+

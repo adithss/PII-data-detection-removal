@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download Required</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='Favicon.png') }}">x
+    
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f8f9fa;
+            font-family: 'Arial', sans-serif;
+        }
+        .message-box {
+            text-align: center;
+            padding: 2rem;
+            border: 2px solid #666;
+            border-radius: 10px;
+            background-color: rgba(255,125,50,0.9);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .message-box p {
+            font-size: 1.5rem;
+            color: #333;
+        }
+        .download-icon {
+            font-size: 3rem;
+            color: #227bff;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="message-box">
+        <div class="download-icon">&#x1F4E5;</div>
+        <p>PLEASE DOWNLOAD THE FILE TO VIEW IT</p>
+    </div>
+</body>
+</html>
