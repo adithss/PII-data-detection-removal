@@ -1,0 +1,242 @@
+'''
+This Python script is designed to run a Slack bot that monitors messages for
+sensitive information, deletes the original message if sensitive data is detected via a user token,
+and sends a notification to the user whose message was redacted.
+
+
+    - Imports necessary libraries such as logging, os, dotenv, slack_sdk, nlp, and redact.
+    - Loads environment variables from a .env file.
+    - Sets up Slack tokens for the user, app, and bot.
+    - Defines functions to handle messages, notify channels, and process Socket Mode requests.
+    - Registers a process function as a listener for Socket Mode request events.
+    - Starts the Socket Mode client and enters a loop to keep the bot running.
+    - The script listens for events from the Slack workspace, specifically message events. When a message event is received, 
+    it checks if the message contains sensitive information using the nlp module. If sensitive information is detected, the original message is deleted,
+    and a notification is sent to the user indicating that their message was redacted.
+
+
+Overall, this script acts as a bot to monitor and handle sensitive information in Slack channels.
+'''
+
+import logging
+import os
+from dotenv import load_dotenv
+from slack_sdk import WebClient
+from slack_sdk.errors import SlackApiError
+from slack_sdk.socket_mode import SocketModeClient
+from slack_sdk.socket_mode.request import SocketModeRequest
+from slack_sdk.socket_mode.response import SocketModeResponse
+import nlp
+import redact
+from pdf_extract import extract_text_and_tables
+from word_extract import extract_text_from_word
+from Image_extraction import extract_text_from_image
+import requests
+import tempfile
+import time
+
+# Load environment variables from .env file
+load_dotenv()
+
+# Set Slack tokens from environment variables
+slack_user_token = os.environ['SLACK_USER_TOKEN']
+slack_app_token = os.environ['SLACK_APP_TOKEN']
+slack_bot_token = os.environ['SLACK_BOT_TOKEN']
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
+client = WebClient(token=slack_user_token)
+socket_mode_client = SocketModeClient(app_token=slack_app_token, web_client=client)
+bot_client = WebClient(token=slack_bot_token)
+
+def handle_message(event_data):
+    user_id = event_data.get('user')
+
+    # Check if the message is sent by the bot itself
+    if user_id == bot_user_id:
+        return
+
+    channel_id = event_data.get('channel')
+    message_ts = event_data.get('ts')
+    message_text = event_data.get('text')
+    message_files = event_data.get('files')
+    message_images = event_data.get('attachments')
+
+    logger.info(f"Processing message from user {user_id} in channel {channel_id}: {message_text}")
+
+    # Check if message_text is None before processing
+    if message_text is not None and nlp.tag_message(message_text):
+        logger.info('Sensitive info detected... Processing...')
+        try:
+            # Delete the original message
+            client.chat_delete(channel=channel_id, ts=message_ts)
+            logger.info(f"Original message deleted from channel {channel_id}")
+            
+            notify_channel(channel_id, user_id, message_text, is_text=True)
+            logger.info(f"Notification sent to user {user_id}")
+        except SlackApiError as e:
+            logger.error(f"Slack API error: {e.response['error']}")
+
+    # Handle attached files
+    if message_files:
+        for file in message_files:
+            file_type = file.get('filetype')
+            if file_type == 'pdf':
+                handle_pdf(file, user_id, channel_id, message_ts)
+            elif file_type in ['doc', 'docx']:
+                handle_word_document(file, user_id, channel_id, message_ts)
+            elif file_type in ['png', 'jpg', 'jpeg']:
+                handle_image(file, user_id, channel_id, message_ts)
+            else:
+                logger.warning(f"File type {file_type} not supported for processing.")
+
+def handle_pdf(file, user_id, channel_id, message_ts):
+    file_name = file.get('name')
+    file_url = file.get('url_private')
+    logger.info(f"Received PDF: {file_name}")
+
+    response = requests.get(file_url, headers={'Authorization': f'Bearer {slack_bot_token}'})
+    if response.status_code == 200:
+        with tempfile.NamedTemporaryFile(delete=False) as temp_file:
+            temp_file.write(response.content)
+            temp_file_path = temp_file.name
+
+        text, tables = extract_text_and_tables(temp_file_path)
+        logger.info(f"Extracted text from {file_name}: {text}")
+        logger.info(f"Extracted tables from {file_name}: {tables}")
+
+        if text is not None and nlp.tag_message(text):
+            logger.info('Sensitive info detected in PDF... Processing...')
+            try:
+                client.chat_delete(channel=channel_id, ts=message_ts)
+                logger.info(f"Original message deleted from channel {channel_id}")
+                notify_channel(channel_id, user_id, text, is_pdf=True)
+                logger.info(f"Notification sent to user {user_id}")
+            except SlackApiError as e:
+                logger.error(f"Slack API error: {e.response['error']}")
+
+        os.remove(temp_file_path)
+        logger.info(f"Temporary file {temp_file_path} deleted.")
+    else:
+        logger.error(f"Failed to download PDF {file_name}. Status code: {response.status_code}")
+
+def handle_word_document(file, user_id, channel_id, message_ts):
+    file_name = file.get('name')
+    file_url = file.get('url_private')
+    logger.info(f"Received Word document: {file_name}")
+
+    try:
+        response = requests.get(file_url, headers={'Authorization': f'Bearer ' + slack_bot_token})
+        if response.status_code == 200:
+            with tempfile.NamedTemporaryFile(delete=False, suffix=".docx") as temp_file:
+                temp_file.write(response.content)
+                temp_file_path = temp_file.name
+
+            # Extract text from the Word document
+            text = extract_text_from_word(temp_file_path)
+            text_content = "\n".join(text)
+            logger.info(f"Extracted text from {file_name}: {text_content}")
+
+            if text_content and nlp.tag_message(text_content):
+                logger.info('Sensitive info detected in Word document... Processing...')
+                try:
+                    client.chat_delete(channel=channel_id, ts=message_ts)
+                    logger.info(f"Original message deleted from channel {channel_id}")
+                    notify_channel(channel_id, user_id, text_content, is_pdf=True)
+                    logger.info(f"Notification sent to user {user_id}")
+                except SlackApiError as e:
+                    logger.error(f"Slack API error: {e.response['error']}")
+
+            os.remove(temp_file_path)
+            logger.info(f"Temporary file {temp_file_path} deleted.")
+        else:
+            logger.error(f"Failed to download Word document {file_name}. Status code: {response.status_code}")
+
+    except Exception as e:
+        logger.error(f"Error processing Word document {file_name}: {str(e)}")
+
+def handle_image(image, user_id, channel_id, message_ts):
+    image_url = image.get('url_private')
+    image_type = image.get('mimetype')
+    logger.info(f"Received image: {image_url} (type: {image_type})")
+
+    response = requests.get(image_url, headers={'Authorization': f'Bearer {slack_bot_token}'})
+    if response.status_code == 200:
+        with tempfile.NamedTemporaryFile(delete=False) as temp_file:
+            temp_file.write(response.content)
+            temp_file_path = temp_file.name
+
+        # Extract text from the image
+        text = extract_text_from_image(temp_file_path)  # Corrected variable name
+        logger.info(f"Extracted text from image: {text}")
+
+        # Check if sensitive information is detected in the extracted text
+        if text is not None and nlp.tag_message(text):
+            logger.info('Sensitive info detected in image... Processing...')
+            try:
+                # Delete the original message containing the sensitive image
+                client.chat_delete(channel=channel_id, ts=message_ts)
+                logger.info(f"Original message deleted from channel {channel_id}")
+
+                # Notify the channel about the detection of sensitive information
+                notify_channel(channel_id, user_id, text, is_image=True)
+                logger.info(f"Notification sent to user {user_id}")
+            except SlackApiError as e:
+                logger.error(f"Slack API error: {e.response['error']}")
+
+        # Remove the temporary file
+        os.remove(temp_file_path)
+        logger.info(f"Temporary file {temp_file_path} deleted.")
+    else:
+        logger.error(f"Failed to download image. Status code: {response.status_code}")
+
+def notify_channel(channel_id, user_id, message_text, is_text=False, is_pdf=False, is_image=False):
+    """Notify the channel that the user's message was redacted due to sensitive information."""
+    try:
+        if not channel_id.startswith('D'):  # Check if channel is not a DM channel
+            if is_text:
+                redacted_message = redact.redact(message_text)
+                notification_text = f"Hi <@{user_id}>, your message containing sensitive information has been deleted and has been redacted to \"{redacted_message}\""
+                bot_client.chat_postMessage(channel=channel_id, text=notification_text)
+                logger.info(f"Notification sent in channel {channel_id} for user {user_id}")
+            elif is_pdf:
+                notification_text = f"Hi <@{user_id}>, your Document containing sensitive information has been deleted."
+                bot_client.chat_postMessage(channel=channel_id, text=notification_text)
+                logger.info(f"Notification sent in channel {channel_id} for user {user_id}")
+            elif is_image:
+                notification_text = f"Hi <@{user_id}>, your Image containing sensitive information has been deleted."
+                bot_client.chat_postMessage(channel=channel_id, text=notification_text)
+                logger.info(f"Notification sent in channel {channel_id} for user {user_id}")
+                
+    except SlackApiError as e:
+        logger.error(f"Error sending notification in channel {channel_id} for user {user_id}: {e.response['error']}")
+
+def process(client: SocketModeClient, req: SocketModeRequest):
+    if req.type == "events_api" and req.payload['event']['type'] == 'message':
+        event_data = req.payload['event']
+        handle_message(event_data)
+        response = SocketModeResponse(envelope_id=req.envelope_id)
+        client.send_socket_mode_response(response)
+    else:
+        logger.info(f"Received non-message event: {req.payload}")
+
+socket_mode_client.socket_mode_request_listeners.append(process)
+
+if __name__ == '__main__':
+    logger.info("Bot is starting...")
+
+    # Fetch bot's user ID
+    try:
+        auth_response = bot_client.auth_test()
+        bot_user_id = auth_response['user_id']
+        logger.info(f"Bot user ID is {bot_user_id}")
+    except SlackApiError as e:
+        logger.error(f"Error fetching bot user ID: {e.response['error']}")
+        exit(1)
+
+    socket_mode_client.connect()
+    logger.info("Bot is running...")
+
+    while True:
+        time.sleep(1)

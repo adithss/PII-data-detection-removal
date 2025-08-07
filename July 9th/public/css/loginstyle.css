@@ -1,0 +1,138 @@
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #b7bbbd, #636a71); /* Gradient background */
+  font-family: Arial, sans-serif; /* Default font */
+}
+
+header {
+  width: 100%;
+  background: rgba(154, 20, 20, 0.9); /* Darkened red background */
+  color: #fff; /* White text color */
+  padding: 20px 0; /* Increased padding for better spacing */
+  text-align: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 40px; /* Slightly reduced font size */
+}
+
+.form_wrapper {
+  max-width: 400px; /* Reduced max-width for better fitting */
+  width: 90%;
+  background: #fff;
+  padding: 30px;
+  border-radius: 8px; /* Slightly increased border radius */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3); /* Increased box shadow for depth */
+  margin-top: 100px; /* Increased margin for better centering */
+  animation: fadeIn 1s ease; /* Fade-in animation */
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form_wrapper h2 {
+  position: relative;
+  font-size: 24px; /* Increased font size */
+  font-weight: 600;
+  color: #333;
+}
+
+.form_wrapper h2::before {
+  content: '';
+  position: absolute;
+  left: 50%; /* Centered */
+  bottom: 0;
+  transform: translateX(-50%); /* Centered */
+  height: 3px;
+  width: 40px; /* Slightly increased width */
+  border-radius: 12px;
+  background: #7d8286;
+}
+
+.input_field {
+  margin: 20px 0; /* Increased margin for better spacing */
+}
+
+.input_field input {
+  width: 90%; /* Full width */
+  padding: 12px 15px; /* Reduced padding for sleeker appearance */
+  font-size: 16px; /* Reduced font size for better fit */
+  border: none; /* No border */
+  border-radius: 6px;
+  background: #f2f2f2; /* Light grey background */
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Subtle box shadow */
+}
+
+.input_field input:focus,
+.input_field input:valid {
+  background: #e0e0e0; /* Lighter grey on focus/valid */
+}
+
+.input_field input[type="submit"] {
+  background: #487dbd; /* Green background */
+  color: #fff;
+  cursor: pointer;
+}
+
+.input_field input[type="submit"]:hover {
+  background: #0e5173; /* Darker green on hover */
+}
+
+.text h3 {
+  color: #fff;
+  text-align: center;
+  margin-top: 20px; /* Increased margin */
+}
+
+.text h3 a {
+  color: #fff;
+  text-decoration: none; /* Remove underline */
+}
+
+.text h3 a:hover {
+  text-decoration: underline;
+}
+
+button {
+  background-color: #db2929; /* Dark red background */
+  color: #fff;
+  border: none;
+  padding: 12px 25px; /* Adjusted padding */
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button:hover {
+  background-color: #911904; /* Darker red on hover */
+}
+
+
+.input_field {
+  position: relative;
+}
+.toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  cursor: pointer;
+  right: 20px;
+}
