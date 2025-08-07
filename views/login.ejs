@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=width=device-width, initial-scale=1.0">
+  <title>Login Form</title>
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+  <link rel="stylesheet" href="../css/loginstyle.css">
+</head>
+<body>
+  <header>
+    <h1>DigiForeStall</h1>
+  </header>
+
+  <div class="form_wrapper">
+    <h2>Login Form</h2>
+    <ul>
+      <% if(messages.success_msg) { %>
+        <li><%= messages.success_msg %></li>
+        <% } %>
+    </ul>
+  
+    <ul>
+      <% if (messages.error) { %>
+      <li><%= messages.error %></li>
+      <% } %>
+    </ul>
+   
+    <div class="row clearfix">
+      <div class="col_half social_btn">
+        <a href="https://accounts.google.com/o/oauth2/auth?response_type=code&client_id=699821298693-gl01l4vmvjs29cmq5mqpvrtm3tjakmeb.apps.googleusercontent.com&redirect_uri=http://localhost:5000/oauth2callback&scope=openid%20profile%20email">
+          <button>Sign in with Google</button>
+        </a>
+        <button style="background-color: #737474;">Sign in with Microsoft</button>
+      </div>
+    </div>
+    <form action="/users/login" method="POST">
+      <div class="input_field">
+        <input type="text" name="email" placeholder="Email" required>
+      </div>
+      <div class="input_field">
+        <input type="password" name="password" id="password" placeholder="Password" required>
+        <span class="toggle-password" onclick="togglePasswordVisibility()">
+          <i class="fas fa-eye"></i>
+        </span>
+      </div>
+      <div class="input_field">
+        <input type="submit" name="submit" value="Login">
+      </div>
+      <div class="input_field">
+        <a href="/forgotpassword" style="display: block; text-align: center; margin-top: 10px; color: blue;">Forgot Password?</a>
+      </div>
+      <div class="text">
+        <h3>Don't have an account? <a href="/users/signup" style="color: red;">Sign up now</a></h3>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function togglePasswordVisibility() {
+      var passwordInput = document.getElementById("password");
+      var icon = document.querySelector(".toggle-password i");
+
+      if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        icon.classList.remove("fa-eye");
+        icon.classList.add("fa-eye-slash");
+      } else {
+        passwordInput.type = "password";
+        icon.classList.remove("fa-eye-slash");
+        icon.classList.add("fa-eye");
+      }
+    }
+  </script>
+</body>
+</html>
