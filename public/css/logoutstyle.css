@@ -1,0 +1,140 @@
+
+    body {
+      font-family: "Lato", serif;
+      margin: 0;
+      padding: 0;
+    }
+    
+    /* Updated style for sidenav */
+    .sidenav {
+      height: 100%;
+      width: 200px;
+      position: fixed;
+      z-index: 1;
+      top: 80px; /* Adjusted to move sidenav down */
+      left: 0;
+      background-color: #111;
+      overflow-x: hidden;
+      padding-top: 20px;
+    }
+    
+    /* Updated style for sidenav links and dropdown button */
+    .sidenav a, .dropdown-btn {
+      padding: 6px 8px 6px 16px;
+      text-decoration: none;
+      font-size: 20px;
+      color: #818181;
+      display: block;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      outline: none;
+    }
+    
+    /* Updated style for sidenav links on mouse-over */
+    .sidenav a:hover, .dropdown-btn:hover {
+      color: #f6f0f0;
+    }
+    
+    /* Updated style for main content */
+    .main {
+      margin-left: 200px;
+      font-size: 20px;
+      padding: 0px 10px;
+    }
+    
+    /* Updated style for active dropdown button */
+    .active {
+      background-color: rgb(40, 49, 75);
+      color: white;
+    }
+    
+    /* Updated style for dropdown container */
+    .dropdown-container {
+      display: none;
+      background-color: #262626;
+      padding-left: 8px;
+    }
+    
+    /* Optional: Style the caret down icon */
+    .fa-caret-down {
+      float: right;
+      padding-right: 8px;
+    }
+    
+    /* Some media queries for responsiveness */
+    @media screen and (max-height: 450px) {
+      .sidenav {padding-top: 15px;}
+      .sidenav a {font-size: 18px;}
+    }
+    
+    /* Center the main heading and add border */
+    /* Increase the width of the box containing the main heading */
+    .header {
+      border-top: 2px solid #e2dddd;
+      padding-top: 10px; /* Adjust as needed */
+      text-align: center;
+      margin-top: 0; /* Remove default margin */
+      margin-bottom: 70px; /* Add some margin below the border */
+      background-color: rgb(91, 93, 98);
+      padding-bottom: 31px;
+      color: #f9f7f7;
+      border-bottom: 3px solid #e2dde2;
+    }
+
+    /* Modal styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgb(0,0,0);
+      background-color: rgba(0,0,0,0.4);
+      padding-top: 60px;
+    }
+    
+    .modal-content {
+      background-color: #fefefe;
+      margin: 5% auto;
+      padding: 20px;
+      border: 1px solid #888;
+      width: 80%;
+      max-width: 400px;
+      text-align: center;
+      border-radius: 10px;
+    }
+    
+    .close {
+      color: #aaa;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+    }
+    
+    .close:hover,
+    .close:focus {
+      color: black;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    
+    .modal-button {
+      background-color: #4CAF50;
+      color: white;
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+    
+    .modal-button.cancel {
+      background-color: #f44336;
+    }

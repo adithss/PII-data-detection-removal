@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Select Languages</title>
+    <script>
+        function submitLanguages() {
+            var selectedLanguages = [];
+            var checkboxes = document.querySelectorAll('input[name="languageCheckbox"]:checked');
+            checkboxes.forEach(function(checkbox) {
+                selectedLanguages.push(checkbox.value);
+            });
+
+            // Send selected languages to the server
+            fetch('/submit_languages', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ languages: selectedLanguages })
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log(data.message);
+                // Handle success or redirect as needed
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                // Handle error if needed
+            });
+        }
+    </script>
+</head>
+<body>
+    <h1>Select Languages</h1>
+    <form>
+        <label><input type="checkbox" name="languageCheckbox" value="Python"> Python</label><br>
+        <label><input type="checkbox" name="languageCheckbox" value="JavaScript"> JavaScript</label><br>
+        <label><input type="checkbox" name="languageCheckbox" value="Java"> Java</label><br>
+        <!-- Add more languages as needed -->
+        <button type="button" onclick="submitLanguages()">Submit</button>
+    </form>
+</body>
+</html>
