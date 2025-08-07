@@ -1,0 +1,248 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+  <title>HELP</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="..\static\styles.css">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='Favicon.png') }}">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+</head>
+<body>
+
+  <h1 class="header" ><button class="drop"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAAAXNSR0IArs4c6QAAAGRJREFUSEvtlsENACAIA2EzNzNu5mb64iPh11gT6wC9eFbRjbScxDWBr5mX6lDdwc7HmVepXmBw4jwHBm84x6nV4aSBXU+1uioXTTX4iHWdrPyB/PdW08aiWg03oLEIV1oF0lRvdq8KH2IyMOgAAAAASUVORK5CYII="/></button>Help Page</h1>
+<div class="sidenav" >
+  <a class="home" href="/home">HOME</a>
+  <button class="dropdown-btn" >MICRO SERVICES
+    <i class="fa fa-caret-down"></i>
+  </button>
+  <div class="dropdown-container">
+    <a href="/slack">SLACK</a>
+  </div>
+  
+  <a  id="h1" href="/help">HELP</a>
+  <a href="/feedback">FEEDBACK</a>
+</div>
+<div class="mainS"></div>
+
+<script src="../static/commonpg.js"></script>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>ADMIN PORTAL</title>
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+    <link rel="stylesheet" href="..\static\styles.css" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="{{ url_for('static', filename='Favicon.png') }}"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton+SC&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      .maininner.anton-sc-regular {
+        font-family: "Anton SC", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+      }
+      .btn {
+        background: none;
+        border: none;
+        margin-left: 30px;
+        border-radius: 20px;
+      }
+      #bt {
+        background: blue;
+      }
+      #prev{
+        padding-left: 8px;
+    padding-right: 8px;
+    color: white;
+    font-weight: 400;
+    font-size: 14px;
+    border: none;
+    border-radius: 5px;
+    background: #808199;
+      }
+      #down{
+        padding-left: 8px;
+    padding-right: 8px;
+    color: white;
+    font-weight: 400;
+    font-size: 14px;
+    border: none;
+    border-radius: 5px;
+    background: #808199;
+
+      }
+      #repost{
+        padding-left: 8px;
+    padding-right: 8px;
+    color: white;
+    font-weight: 400;
+    font-size: 14px;
+    border: none;
+    border-radius: 5px;
+    background: #5a9a64;
+      }
+      #delete{
+        padding-left: 8px;
+    padding-right: 8px;
+    color: white;
+    font-weight: 400;
+    font-size: 14px;
+    border: none;
+    border-radius: 5px;
+    background: #ed5151;
+      }
+
+      #prev:hover{
+        background: rgb(29, 55, 79);
+        border: black;
+      }
+      #down:hover{
+        background: rgb(29, 55, 79);
+        border: black;
+      }
+      #repost:hover{
+        background: #0e8520;
+      }
+      #delete:hover{
+        background: #c52e2e;
+      }
+      .table{    
+         --bs-table-bg: #b8c2ca;
+      }
+
+      /* h2 {
+        font-family: "Playwrite HR", cursive;
+        font-optical-sizing: auto;
+
+        font-style: normal;
+      } */
+    </style>
+  </head>
+  <body>
+    <div
+      class="header"
+      style="display: flex; background: none; justify-content: flex-end"
+    >
+      <h2
+        style="
+          color: grey;
+          position: sticky;
+          right: 83%;
+          font-size: 25px;
+          top: 17px;
+        "
+      >
+        FILE CONTROL
+      </h2>
+
+      <a href="/home"
+        ><button type="button" class="btn btn-primary">Home</button></a
+      >
+      <a href="/slack"
+        ><button id="bt" type="button" class="btn btn-primary">Services</button></a
+      >
+      <a href="/help"
+        ><button  type="button" class="btn btn-primary">Help</button></a
+      >
+      <a href="/feedback"
+        ><button type="button" class="btn btn-primary">Feedback</button></a
+      >
+      <button type="button" class="btn btn-primary">Logout</button>
+    </div>
+    <div
+      class="maininner"
+      style="
+        position: absolute;
+        margin: 30px;
+        height: auto;
+        min-height: 644px;
+        width: -webkit-fill-available;
+        border-radius: 20px;
+        background: #83a9adb5;
+        top: 7%;
+        padding: 40px;
+      "
+    >
+    <div class="mainS" style="margin-top: 84px;">
+      
+        <table class="table table-success table-s">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>File Name</th>
+                    <th>File Type</th>
+                    <th>PREVIEW</th>
+                    <th>DOWNLOAD</th>
+                    <th>REPOST/DELETE</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for file in files %}
+                <tr>
+                    <td>{{ file[0] }}</td>
+                    <td>{{ file[1] }}</td>
+                    <td>{{ file[2] }}</td>
+                    <td>
+                        <button id="prev" class='button_Table' onclick="window.location.href='{{ url_for('preview_file', file_id=file[0]) }}'">PREVIEW</button>
+                    </td>
+
+                    <td>
+                        <button id="down" class='button_Table' onclick="window.location.href='{{ url_for('download_file', file_id=file[0]) }}'">DOWNLOAD</button>
+                    </td>
+                    <td>
+                        {% if file[3] %}
+                            <button id="repost" class='button_Post' onclick="window.location.href='{{ url_for('repost', file_id=file[0]) }}'">REPOST</button>
+                        {% endif %}
+            
+                        {% if not file[3] %}
+                            <button id="delete" class='button_Delete'>DELETE</button>
+                        {% endif %}
+                    </td>
+                    
+                    
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <script src="../static/pages.js"></script>
+  </body>
+</html>
+<!-- <h1 class="header"><button class="drop"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAAAXNSR0IArs4c6QAAAGRJREFUSEvtlsENACAIA2EzNzNu5mb64iPh11gT6wC9eFbRjbScxDWBr5mX6lDdwc7HmVepXmBw4jwHBm84x6nV4aSBXU+1uioXTTX4iHWdrPyB/PdW08aiWg03oLEIV1oF0lRvdq8KH2IyMOgAAAAASUVORK5CYII="/></button>HOME PAGE</h1>
+</div>
+<div class="sidenav">
+  <a id="h1"  class="home" href="/home">HOME</a>
+  <button class="dropdown-btn">MICRO SERVICES
+    <i class="fa fa-caret-down"></i>
+  </button>
+  <div class="dropdown-container">
+    <a href="/slack">SLACK</a>
+  </div>
+  
+  <a href="/help">HELP</a>
+  <a href="/feedback">FEEDBACK</a>
+</div> -->
