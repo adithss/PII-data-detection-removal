@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='complaints.css') }}">
+    <title>Complaints</title>
+    <style>
+        /* Your existing CSS styles */
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Complaints</h2>
+    <div id="complaintsContainer"></div>
+</div>
+
+<script>
+    function displayComplaints() {
+        const complaintsContainer = document.getElementById('complaintsContainer');
+        
+        fetch("{{ url_for('get_complaints') }}")
+            .then(response => response.json())
+            .then(complaints => {
+                complaintsContainer.innerHTML = ''; // Clear previous content
+
+                complaints.forEach((complaint, index) => {
+                    const complaintDiv = document.createElement('div');
+                    complaintDiv.classList.add('complaint');
+                    complaintDiv.setAttribute('data-index', index);
+
+                    complaintDiv.innerHTML = `
+                        <div class="complaint-title">Name: ${complaint.name}</div>
+                        <div>Email: ${complaint.email}</div>
+                        <div>Type: ${complaint.complaintType}</div>
+                        <div>Details: ${complaint.details}</div>
+                        <button class="resolve-btn">Resolved</button>
+                    `;
+
+                    complaintsContainer.appendChild(complaintDiv);
+
+                    complaintDiv.querySelector('.resolve-btn').addEventListener('click', () => {
+                        resolveComplaint(index);
+                    });
+                });
+            });
+    }
+
+    function resolveComplaint(index) {
+        fetch("{{ url_for('get_complaints') }}")
+            .then(response => response.json())
+            .then(complaints => {
+                complaints.splice(index, 1);
+                localStorage.setItem('complaints', JSON.stringify(complaints));
+                displayComplaints();
+            });
+    }
+
+    document.addEventListener('DOMContentLoaded', displayComplaints);
+</script>
+
+</body>
+</html>

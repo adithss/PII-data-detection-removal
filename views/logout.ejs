@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SETTINGS</title>
+  <link rel="icon" type="image/x-icon" href="images/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="/css/logoutstyle.css">
+</head>
+<body>
+
+<h1 class="header">SETTINGS</h1>
+
+<div class="sidenav">
+  <a href="/home">HOME</a>
+  <button class="dropdown-btn">CONTROL
+    <i class="fa fa-caret-down"></i>
+  </button>
+  <div class="dropdown-container">
+    <a href="/slack_control">SLACK</a>
+  </div>
+  <button class="dropdown-btn">ANALYTICS
+    <i class="fa fa-caret-down"></i>
+  </button>
+  <div class="dropdown-container">
+    <a href="/slack_analytics">SLACK</a>
+  </div>
+  
+  <a href="/help">HELP</a>
+  <a href="/feedback">FEEDBACK</a>
+  <button class="dropdown-btn">SETTINGS
+    <i class="fa fa-caret-down"></i>
+  </button>
+  <div class="dropdown-container">
+    <a href="#" id="logout-link">logout</a>
+  </div>
+</div>
+
+<div class="main">
+
+</div>
+
+<!-- The Modal -->
+<div id="logoutModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <p>Do you want to logout?</p>
+    <button class="modal-button" id="confirmLogout">Yes</button>
+    <button class="modal-button cancel" id="cancelLogout">No</button>
+  </div>
+</div>
+
+<script>
+/* Loop through all dropdown buttons to toggle between hiding and showing its dropdown content - This allows the user to have multiple dropdowns without any conflict */
+var dropdown = document.getElementsByClassName("dropdown-btn");
+var i;
+
+for (i = 0; i < dropdown.length; i++) {
+  dropdown[i].addEventListener("click", function() {
+    this.classList.toggle("active");
+    var dropdownContent = this.nextElementSibling;
+    if (dropdownContent.style.display === "block") {
+      dropdownContent.style.display = "none";
+    } else {
+      dropdownContent.style.display = "block";
+    }
+  });
+}
+
+/* Get the modal */
+var modal = document.getElementById("logoutModal");
+
+/* Get the button that opens the modal */
+var logoutLink = document.getElementById("logout-link");
+
+/* Get the <span> element that closes the modal */
+var span = document.getElementsByClassName("close")[0];
+
+/* Get the buttons inside the modal */
+var confirmLogout = document.getElementById("confirmLogout");
+var cancelLogout = document.getElementById("cancelLogout");
+
+/* When the user clicks on the logout link, open the modal */
+logoutLink.addEventListener("click", function(event) {
+  event.preventDefault();
+  modal.style.display = "block";
+});
+
+/* When the user clicks on <span> (x), close the modal */
+span.onclick = function() {
+  modal.style.display = "none";
+}
+
+/* When the user clicks on the "No" button, close the modal */
+cancelLogout.onclick = function() {
+  modal.style.display = "none";
+}
+
+/* When the user clicks on the "Yes" button, redirect to the logout page */
+confirmLogout.onclick = function() {
+  window.location.href = "/login";
+}
+
+/* When the user clicks anywhere outside of the modal, close it */
+window.onclick = function(event) {
+  if (event.target == modal) {
+    modal.style.display = "none";
+  }
+}
+</script>
+
+</body>
+</html>
