@@ -1,0 +1,155 @@
+body {
+  font-family: "Lato", serif;
+  /* background-position: center; */
+  background-image: url(../static/lines.jpg);
+  background-size: cover;
+  max-height: 100vh;
+  /* background-position: center; */
+  margin: 0;
+  padding: 0;
+}
+
+.drop
+{
+  margin-left: 2%;
+  margin-right: 38%;
+background: none;
+border: none;
+
+}
+.home
+{
+  margin-top: 90px;
+}
+/* Updated style for header */
+.header {
+ 
+  
+  width: 100%;
+  z-index:2;
+  display: flex;
+  background-color: rgb(180 2 2);
+  margin: 20px;
+  color: #f9f7f7;
+  padding: 15px 0 31px 0; /* Adjusted for more consistent padding */
+  text-align: center;
+  font-size: 24px;
+  margin: 0 0 70px 0; /* Adjusted margins for the header */
+  
+  /* border-bottom: 3px solid #e2dde2; */
+}
+
+/* Updated style for sidenav */
+.sidenav {
+
+ z-index: 1;
+  height: 100vh; /* Changed to 100vh to occupy the full height of the viewport */
+  width: 200px;
+  position: fixed;
+  top: 0px; /* Adjusted to start at the top of the viewport */
+  left: 0;
+  background-color: black;
+  overflow-x: hidden;
+ 
+}
+.header,.sidenav{
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* width: 100%; */
+  box-sizing: border-box;
+}
+/* Updated style for sidenav links and dropdown button */
+.sidenav a, .dropdown-btn {
+  padding: 10px 15px;
+  text-decoration: none;
+  font-size: 18px;
+  color: #818181;
+  display: block;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Updated style for sidenav links on mouse-over */
+.sidenav a:hover, .dropdown-btn:hover {
+
+  background-color: #575757;
+  color: white; /* Ensure text is readable on hover */
+}
+#h1
+{
+  background-color: white;
+  color: black;
+}
+/* Updated style for main content */
+.main {
+  margin-top: 100px;
+width: auto;
+height: auto;
+  margin-left: 200px;
+  font-size: 20px;
+  padding: 0px 10px;
+}
+.mainH{
+  margin-top: 100px;
+ 
+width: auto;
+height: auto;
+  /* margin-left: 200px; */
+  font-size: 20px;
+  padding: 0px 10px;
+}
+.maininner.moveright
+{
+  margin-left: 200px;
+ 
+}
+
+/* Updated style for active dropdown button */
+.active {
+  background-color: rgb(54, 55, 58);
+  color: white;
+}
+
+/* Updated style for dropdown container */
+.dropdown-container {
+  display: none;
+  background-color: #262626;
+  padding-left: 8px;
+}
+
+/* Optional: Style the caret down icon */
+.fa-caret-down {
+  float: right;
+  padding-right: 8px;
+}
+
+/* Some media queries for responsiveness */
+@media screen and (max-height: 450px) {
+  .sidenav {padding-top: 15px;}
+  .sidenav a {font-size: 18px;}
+}
+/* .card{
+  
+  padding: 15px;
+ 
+  width: 40%;
+
+ }
+
+ .card.moveright{
+  margin-bottom: 40px;
+  padding: 15px;
+ 
+  width: 50%;
+
+ } */
+ /* .card-body
+ {
+  height: 40px;
+ } */
+  
