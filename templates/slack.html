@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>SLACK ANALYTICS</title>
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+    <link rel="stylesheet" href="../static/styles.css" />
+    <link rel="stylesheet" href="../static/buttons.css" />
+    <link rel="stylesheet" href="../static/checkbox.css" />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+    <!-- <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='buttons.css') }}"
+    /> -->
+    <link
+      rel="icon"
+      type="image/png"
+      href="{{ url_for('static', filename='Favicon.png') }}"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="../static/Slack.css" />
+  </head>
+  <body>
+    <div>
+      <div class="header">
+        <h2>SLACK</h2>
+
+        <a href="/home"
+          ><button type="button" id="navbtn" class="btn btn-primary">
+            Home
+          </button></a
+        >
+        <div class="dropdown">
+          <button
+            id="bt"
+            class="btn btn-secondary dropdown-toggle"
+            type="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Services
+          </button>
+          <ul class="dropdown-menu" style="background: #bacdde">
+            <li><a class="dropdown-item" href="/slack">Slack</a></li>
+            <li><a class="dropdown-item" href="#">Another action</a></li>
+            <li><a class="dropdown-item" href="#">Something else here</a></li>
+          </ul>
+        </div>
+        <!-- <a href="/slack"
+        ><button
+          id="navbtn"
+          type="button"
+          class="btn btn-primary"
+          style="background: blue"
+        >
+          Services
+        </button></a
+      > -->
+        <a href="/help"
+          ><button type="button" id="navbtn" class="btn btn-primary">
+            Help
+          </button></a
+        >
+        <a href="/feedback"
+          ><button type="button" id="navbtn" class="btn btn-primary">
+            Feedback
+          </button></a
+        >
+        <a href="/logout"
+          ><button type="button" id="navbtn" class="btn btn-primary">
+            Logout
+          </button></a
+        >
+        <a href="/notification" class="not">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            fill="WHITE"
+            class="bi bi-bell-fill"
+            viewBox="0 0 16 16"
+          >
+            <path
+              d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2m.995-14.901a1 1 0 1 0-1.99 0A5 5 0 0 0 3 6c0 1.098-.5 6-2 7h14c-1.5-1-2-5.902-2-7 0-2.42-1.72-4.44-4.005-4.901"
+            />
+          </svg>
+        </a>
+      </div>
+      <div id="pageslidingwrapper" class="carousel slide">
+        <div class="carousel-indicators">
+          <button
+            type="button"
+            data-bs-target="#pageslidingwrapper"
+            data-bs-slide-to="0"
+            class="active"
+            aria-current="true"
+            aria-label="Slide 1"
+          ></button>
+          <button
+            type="button"
+            data-bs-target="#pageslidingwrapper"
+            data-bs-slide-to="1"
+            aria-label="Slide 2"
+          ></button>
+        </div>
+        <div class="carousel-inner">
+          <div class="carousel-item active" style="background: transparent">
+            <div class="slide">
+              <h4 class="head1">Analytics</h4>
+              <strong>
+                <div class="card">
+                  <img src="../static/messages.png" alt="..." />
+
+                  <div class="card-body">
+                    <h5 class="card-title">View Message Logs</h5>
+                    <p class="card-text">
+                      Allows users to access and review previous messages and
+                      files
+                    </p>
+                    <button
+                      class="button_link"
+                      onclick="window.open('/message_logs', '_blank')"
+                    >
+                      Open
+                    </button>
+                  </div>
+                </div>
+                <div class="card">
+                  <img src="../static/graph.png" alt="..." />
+                  <div class="card-body">
+                    <h5 class="card-title">Dashboard</h5>
+                    <p class="card-text">
+                      A data dashboard is a visual tool for displaying key
+                      metrics.
+                    </p>
+                    <button
+                      class="button_link"
+                      onclick="window.open('/dashboard', '_blank')"
+                    >
+                      Open
+                    </button>
+                  </div>
+                </div>
+                <div class="card" aria-hidden="true">
+                  <img src="..." class="card-img-top" alt="..." />
+                  <div class="card-body">
+                    <h5 class="card-title placeholder-glow">
+                      For Future options
+                      <span class="placeholder col-6"></span>
+                    </h5>
+                    <p class="card-text placeholder-glow">
+                      <span class="placeholder col-7"></span>
+                      <span class="placeholder col-4"></span>
+                      <span class="placeholder col-4"></span>
+                      <span class="placeholder col-6"></span>
+                      <span class="placeholder col-8"></span>
+                    </p>
+                    <a
+                      class="btn btn-primary disabled placeholder col-6"
+                      aria-disabled="true"
+                    ></a>
+                  </div></div
+              ></strong>
+            </div>
+            <div class="carousel-caption d-none d-md-block">
+              <!-- <h5>Swipe for Slack control</h5> -->
+            </div>
+          </div>
+          <div class="carousel-item" style="background: transparent">
+            <div class="slide">
+              <h4 class="head1">Control</h4>
+              <strong
+                ><div class="card">
+                  <img src="../static/folder.png" alt="..." />
+
+                  <div class="card-body">
+                    <h5 class="card-title">File control</h5>
+                    <p class="card-text">
+                      A Slack file control manages deletion, reposting, and
+                      reviewing of files sent
+                    </p>
+                    <button
+                      class="button_link"
+                      onclick="window.open('/files', '_blank')"
+                    >
+                      Open
+                    </button>
+                  </div>
+                </div>
+                <div class="card">
+                  <img src="../static/hand.png" alt="..." />
+                  <div class="card-body">
+                    <h5 class="card-title">Slack Customization</h5>
+                    <p class="card-text">
+                      Slack customization allows users to select programming
+                      languages for detection
+                    </p>
+                    <button
+                      type="button"
+                      class="button_link"
+                      data-bs-toggle="modal"
+                      data-bs-target="#staticBackdrop"
+                    >
+                      Open
+                    </button>
+                  </div>
+                </div>
+                <div class="card" aria-hidden="true">
+                  <img src="..." class="card-img-top" alt="..." />
+                  <div class="card-body">
+                    <h5 class="card-title placeholder-glow">
+                      For Future options
+                      <span class="placeholder col-6"></span>
+                    </h5>
+                    <p class="card-text placeholder-glow">
+                      <span class="placeholder col-7"></span>
+                      <span class="placeholder col-4"></span>
+                      <span class="placeholder col-4"></span>
+                      <span class="placeholder col-6"></span>
+                      <span class="placeholder col-8"></span>
+                    </p>
+                    <a
+                      class="btn btn-primary disabled placeholder col-6"
+                      aria-disabled="true"
+                    ></a>
+                  </div></div
+              ></strong>
+            </div>
+            <div class="carousel-caption d-none d-md-block">
+              <!-- <h5>Swipe for Slack Analytics</h5> -->
+            </div>
+          </div>
+        </div>
+        <button
+          class="carousel-control-prev"
+          type="button"
+          data-bs-target="#pageslidingwrapper"
+          data-bs-slide="prev"
+          style="width: 7%"
+        >
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button
+          class="carousel-control-next"
+          type="button"
+          data-bs-target="#pageslidingwrapper"
+          data-bs-slide="next"
+          style="width: 7%"
+        >
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+      <div
+        class="modal fade"
+        id="staticBackdrop"
+        data-bs-backdrop="static"
+        data-bs-keyboard="false"
+        tabindex="-1"
+        aria-labelledby="staticBackdropLabel"
+        aria-hidden="true"
+      >
+        <div id="targetDiv"></div>
+      </div>
+
+      <!-- Modal pop up that opens when clicking on slack customization-->
+    </div>
+    <script>
+      var xhr = new XMLHttpRequest();
+      xhr.open("GET", "\checkbox", true);
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200) {
+          // Create a temporary element to hold the HTML content
+          var tempElement = document.createElement("div");
+          tempElement.innerHTML = xhr.responseText;
+
+          // Extract the specific div you want to embed
+          var embeddedDiv = tempElement.querySelector("#modalbody");
+          var linkElement = document.createElement("link");
+          linkElement.rel = "stylesheet";
+          linkElement.href = "../static/buttons.css"; // Adjust path as needed
+
+          // Append the link element to the head of the document
+          document.head.appendChild(linkElement);
+          // Append the extracted div to your target div
+          document.getElementById("targetDiv").appendChild(embeddedDiv);
+        }
+      };
+      xhr.send();
+
+      var dropdown = document.getElementsByClassName("dropdown-btn");
+      var i;
+
+      for (i = 0; i < dropdown.length; i++) {
+        dropdown[i].addEventListener("click", function () {
+          this.classList.toggle("active");
+          var dropdownContent = this.nextElementSibling;
+          if (dropdownContent.style.display === "block") {
+            dropdownContent.style.display = "none";
+          } else {
+            dropdownContent.style.display = "block";
+          }
+        });
+      }
+    </script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+    <script src="../static/commonpg.js"></script>
+    <script src="../static/checkbox.js"></script>
+    <img src="" alt="" />
+  </body>
+</html>
